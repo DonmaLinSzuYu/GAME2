@@ -57,9 +57,20 @@
   document.getElementById('stageTitle').classList.add('stage-pill');
   /* 第三關改為 45 秒；其餘關卡時間維持原設定。 */
   stages[2].seconds=45;
-  /* 還原首頁最初設計的男女拿槌子角色，不使用揮槌特效圖。 */
-  document.querySelector('.character-card[data-character="boy"] img').src='assets/boy.png';
-  document.querySelector('.character-card[data-character="girl"] img').src='assets/girl.png';
+  /*
+   * 還原首頁最初設計的男女拿槌子角色。保留原本內嵌圖當備援，
+   * 即使 GitHub Pages 暫時快取或網路圖片尚未載入，也不會留下空白選角卡。
+   * 版本參數用於要求瀏覽器取用本次發佈的最新圖片；相對路徑仍可直接離線開啟。
+   */
+  function repairedChoiceImage(selector,fileName){
+    const image=document.querySelector(selector);
+    if(!image)return;
+    const fallback=image.src;
+    image.addEventListener('error',()=>{ image.src=fallback; },{once:true});
+    image.src='assets/'+fileName+'?v=20260819-2';
+  }
+  repairedChoiceImage('.character-card[data-character="boy"] img','boy.png');
+  repairedChoiceImage('.character-card[data-character="girl"] img','girl.png');
 
   /*
    * 每次地鼠出現都使用新的編號。舊的 setTimeout 即使晚到，

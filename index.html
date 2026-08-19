@@ -93,6 +93,6 @@
     function nextStage(){stageIndex++;if(stageIndex<stages.length)startStage();else endGame();}function endGame(){$('#game').classList.add('hidden');$('#finish').classList.remove('hidden');$('#finalScore').textContent=score;$('#negativeHits').textContent=negativeHits;$('#positiveHits').textContent=positiveHits;}function resetToIntro(){clearInterval(timer);clearTimeout(spawnTimer);$('#finish').classList.add('hidden');$('#intro').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
     function chime(good){if(!soundOn)return;try{const ctx=new(window.AudioContext||window.webkitAudioContext)(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sine';osc.frequency.setValueAtTime(good?660:210,ctx.currentTime);if(good)osc.frequency.exponentialRampToValueAtTime(1046,ctx.currentTime+.22);gain.gain.setValueAtTime(.07,ctx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.32);osc.connect(gain).connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.34);}catch(err){}}
   </script>
-  <script src="game-repair.js"></script>
+  <script src="game-repair.js?v=20260819-2"></script>
 </body>
 </html>
